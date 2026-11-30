@@ -2,7 +2,7 @@ module MPCCBenchmark
 
 using LinearAlgebra
 using JuMP
-import ComplementOpt
+import MathOptComplements
 import ExaPowerIO
 
 const MOIU = MOI.Utilities

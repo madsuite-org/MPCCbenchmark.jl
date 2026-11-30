@@ -2,7 +2,7 @@
 using Test
 using MPCCBenchmark
 using JuMP
-using ComplementOpt
+using MathOptComplements
 using Ipopt
 using ExaPowerIO
 using LinearAlgebra

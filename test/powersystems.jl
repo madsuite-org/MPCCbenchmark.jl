@@ -2,7 +2,7 @@
 using Test
 using MPCCBenchmark
 using JuMP
-using ComplementOpt
+using MathOptComplements
 using Ipopt
 using ExaPowerIO
 
@@ -32,8 +32,8 @@ end
     case14_scopf_model(),
     case14_pf_model(),
 ]
-    JuMP.set_optimizer(model, () -> ComplementOpt.Optimizer(Ipopt.Optimizer()))
-    MOI.set(model, ComplementOpt.RelaxationMethod(), ComplementOpt.ScholtesRelaxation(1e-7))
+    JuMP.set_optimizer(model, () -> MathOptComplements.Optimizer(Ipopt.Optimizer()))
+    MOI.set(model, MathOptComplements.RelaxationMethod(), ComplementOpt.ScholtesRelaxation(1e-7))
     JuMP.set_optimizer_attribute(model, "mu_strategy", "adaptive")
     JuMP.set_optimizer_attribute(model, "bound_relax_factor", 0.0)
     JuMP.set_silent(model)
@@ -46,7 +46,7 @@ end
     case14_scopf_model(),
     case14_pf_model(),
 ]
-    relaxation = ComplementOpt.ScholtesRelaxation(1e-7)
+    relaxation = MathOptComplements.ScholtesRelaxation(1e-7)
     ind_cc1, ind_cc2 = MPCCBenchmark.reformulate_to_standard_form!(JuMP.backend(model))
     MPCCBenchmark.reformulate_to_nonlinear!(JuMP.backend(model), relaxation)
     JuMP.set_optimizer(model ,Ipopt.Optimizer)

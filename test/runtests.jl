@@ -2,7 +2,7 @@
 using Test
 using JuMP
 using MPCCBenchmark
-using ComplementOpt
+using MathOptComplements
 using Ipopt
 
 @testset "NOSNOC" begin

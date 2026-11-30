@@ -1,7 +1,7 @@
 
 using JuMP
 using MPCCBenchmark
-using ComplementOpt
+using MathOptComplements
 using Ipopt
 using Plots
 
@@ -16,8 +16,8 @@ model = MPCCBenchmark.nosnoc_sliding_mode_ocp_model(N, nfe, collocation; step_eq
 ######
 # Solve problem with Ipopt
 ######
-JuMP.set_optimizer(model, () -> ComplementOpt.Optimizer(Ipopt.Optimizer()))
-MOI.set(model, ComplementOpt.RelaxationMethod(), ComplementOpt.ScholtesRelaxation(1e-6))
+JuMP.set_optimizer(model, () -> MathOptComplements.Optimizer(Ipopt.Optimizer()))
+MOI.set(model, MathOptComplements.RelaxationMethod(), ComplementOpt.ScholtesRelaxation(1e-6))
 JuMP.set_optimizer_attribute(model, "mu_strategy", "adaptive")
 JuMP.set_optimizer_attribute(model, "bound_relax_factor", 0.0)
 JuMP.set_optimizer_attribute(model, "bound_push", 1e-1)

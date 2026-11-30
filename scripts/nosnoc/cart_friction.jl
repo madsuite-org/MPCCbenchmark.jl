@@ -1,7 +1,7 @@
 
 using JuMP
 using MPCCBenchmark
-using ComplementOpt
+using MathOptComplements
 using Ipopt
 using Plots
 
@@ -17,8 +17,8 @@ model = MPCCBenchmark.nosnoc_cart_pole_with_friction_model(N, nfe, collocation; 
 ######
 # Solve problem with Ipopt
 #####
-JuMP.set_optimizer(model, () -> ComplementOpt.Optimizer(Ipopt.Optimizer()))
-MOI.set(model, ComplementOpt.RelaxationMethod(), ComplementOpt.ScholtesRelaxation(1e-5))
+JuMP.set_optimizer(model, () -> MathOptComplements.Optimizer(Ipopt.Optimizer()))
+MOI.set(model, MathOptComplements.RelaxationMethod(), ComplementOpt.ScholtesRelaxation(1e-5))
 JuMP.set_optimizer_attribute(model, "mu_strategy", "adaptive")
 JuMP.set_optimizer_attribute(model, "bound_relax_factor", 0.0)
 JuMP.set_optimizer_attribute(model, "bound_push", 1e-1)

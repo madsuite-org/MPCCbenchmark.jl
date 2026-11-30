@@ -1,6 +1,6 @@
 
 using JuMP
-using ComplementOpt
+using MathOptComplements
 using Ipopt
 using HSL_jll
 using MadNLP
@@ -46,8 +46,8 @@ end
 MPCCBenchmark.get_solver(solver::IpoptJuMP) = "ipopt-scholtes"
 
 function MPCCBenchmark.solve_model(solver::IpoptJuMP, model)
-    JuMP.set_optimizer(model, () -> ComplementOpt.Optimizer(Ipopt.Optimizer()))
-    MOI.set(model, ComplementOpt.RelaxationMethod(), ComplementOpt.ScholtesRelaxation(solver.relaxation))
+    JuMP.set_optimizer(model, () -> MathOptComplements.Optimizer(Ipopt.Optimizer()))
+    MOI.set(model, MathOptComplements.RelaxationMethod(), ComplementOpt.ScholtesRelaxation(solver.relaxation))
     JuMP.set_optimizer_attribute(model, "mu_strategy", "adaptive")
     JuMP.set_optimizer_attribute(model, "max_iter", solver.max_iter)
     JuMP.set_optimizer_attribute(model, "linear_solver", solver.linear_solver)

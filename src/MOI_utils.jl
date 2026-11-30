@@ -9,7 +9,7 @@ function reformulate_to_vertical!(model::MOI.ModelLike)
             for cidx in conindices
                 fun = MOI.get(model, MOI.ConstraintFunction(), cidx)
                 set = MOI.get(model, MOI.ConstraintSet(), cidx)
-                ComplementOpt.reformulate_to_vertical!(model, fun, set)
+                MathOptComplements.reformulate_to_vertical!(model, fun, set)
                 MOI.delete(model, cidx)
             end
         end
@@ -25,7 +25,7 @@ function reformulate_to_nonlinear!(model, relaxation)
     for cidx in cc_cons
         fun = MOI.get(model, MOI.ConstraintFunction(), cidx)
         set = MOI.get(model, MOI.ConstraintSet(), cidx)
-        ComplementOpt.reformulate_as_nonlinear_program!(model, relaxation, fun, set)
+        MathOptComplements.reformulate_as_nonlinear_program!(model, relaxation, fun, set)
         MOI.delete(model, cidx)
     end
     return model

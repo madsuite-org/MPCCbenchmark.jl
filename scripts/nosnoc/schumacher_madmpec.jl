@@ -1,7 +1,7 @@
 
 using JuMP
 using MPCCBenchmark
-using ComplementOpt
+using MathOptComplements
 using MadNLP
 using MadNLPHSL
 using CCOpt
@@ -17,7 +17,7 @@ collocation = MPCCBenchmark.RadauIIA(1)
 model = MPCCBenchmark.nosnoc_schumacher_model(N, nfe, collocation; step_eq=:lcc, big_M=1e-2)
 
 ######
-# Reformulate problem in vertical form with ComplementOpt
+# Reformulate problem in vertical form with MathOptComplements
 ######
 ind_cc1, ind_cc2 = reformulate_to_vertical!(model)
 
