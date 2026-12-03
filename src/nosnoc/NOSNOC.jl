@@ -14,6 +14,7 @@ include("liquid_gas_tank_model.jl")
 include("ocp_motor_with_friction.jl")
 include("schumacher.jl")
 include("sliding_mode_ocp.jl")
+include("soft_docking.jl")
 include("stewart_anitescu.jl")
 
 function load_model(instance, bench::NOSNOCBenchmark)
@@ -51,6 +52,9 @@ function get_instances(bench::NOSNOCBenchmark)
         (nosnoc_sliding_mode_ocp_model, (6, 3)),
         (nosnoc_sliding_mode_ocp_model, (37, 3)),
         (nosnoc_sliding_mode_ocp_model, (50, 3)),
+        (nosnoc_soft_docking_model, (45, 1)),
+        (nosnoc_soft_docking_model, (45, 2)),
+        (nosnoc_soft_docking_model, (90, 1)),
     ]
 end
 
