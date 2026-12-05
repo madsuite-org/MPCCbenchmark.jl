@@ -15,6 +15,7 @@ const MATPOWER_DIR = "/home/fpacaud/dev/matpower/data/"
 const BENCHMARK_KEYS = Dict{String, MPCCBenchmark.AbstractBenchmarkSetting}(
     "pscc-pf" => MPCCBenchmark.PowerFlowBenchmark(MATPOWER_DIR),
     "pscc-scopf" => MPCCBenchmark.SCOPFBenchmark(MATPOWER_DIR),
+    "vvvw-opf" => MPCCBenchmark.VoltVarWattOPFBenchmark(),
     "nosnoc" => MPCCBenchmark.NOSNOCBenchmark(MPCCBenchmark.RadauIIA(2)),
 )
 

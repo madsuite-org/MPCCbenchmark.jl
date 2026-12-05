@@ -91,3 +91,45 @@ function get_instances(::SCOPFBenchmark)
     ]
 end
 
+
+
+#=
+    VoltVarWattOPFBenchmark
+=#
+
+struct VoltVarWattOPFBenchmark <: AbstractBenchmarkSetting end
+
+include("vvvw_opf.jl")
+include("vvvw_instances.jl")
+
+get_tag(::VoltVarWattOPFBenchmark) = "vvvw-opf"
+
+function load_model(instance, ::VoltVarWattOPFBenchmark)
+    spec = VVVW_INSTANCES[instance]
+    data = ExaPowerIO.parse_matpower(spec.file; library=:pglib)
+    return vvvw_opf_model(data, spec; name="VoltVarWatt-ACOPF-$(instance)")
+end
+
+function get_name(instance, ::VoltVarWattOPFBenchmark)
+    return instance
+end
+
+function get_instances(::VoltVarWattOPFBenchmark)
+    return [
+        "ieee14_mixed",
+        "ieee14_watt_limited",
+        "ieee14_capability_limited",
+        "ieee118_absorption_a85",
+        "ieee118_absorption_a98",
+        "ieee118_export_r55",
+        "ieee118_injection_q90",
+        "ieee118_penetration_p85",
+        "ieee118_reserve_q80",
+        "ieee300_absorption_a85",
+        "ieee300_absorption_a98",
+        "ieee300_backstop_r100",
+        "ieee300_export_r100",
+        "ieee300_placement_6_dispersed",
+        "ieee300_reserve_q90",
+    ]
+end
